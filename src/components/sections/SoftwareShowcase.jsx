@@ -235,7 +235,11 @@ function SoftwareShowcase({ onRequestService }) {
                   <h4 className="mb-1 font-bold">Mail Companion</h4>
                   <p className="text-sm leading-relaxed text-blue-100">Start your mail route to see scanned package stops on the map. When you reach a matched stop, BoxRoute tells you, “You have a package for this address.”</p>
                 </div>
-                <p className="mt-7 border-t border-blue-200/25 pt-4 text-sm text-blue-100">App Store release and subscription availability to be announced.</p>
+                <div className="mt-7 border-t border-blue-200/25 pt-4">
+                  <a href="https://apps.apple.com/app/boxroute-usa/id6839153752" target="_blank" rel="noopener noreferrer" aria-label="Download BoxRoute USA on the App Store" className="inline-flex rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <img src="/images/download-on-the-app-store.svg" alt="Download on the App Store" width="144" height="48" className="block h-12 w-36" />
+                  </a>
+                </div>
               </div>
               <figure className="mx-auto w-full max-w-[15rem]">
                 <a href="/images/boxroute/iphone-home.png" aria-label="View the full-size BoxRoute USA iPhone screenshot" className="block rounded-3xl border-2 border-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
