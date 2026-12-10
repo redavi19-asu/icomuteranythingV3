@@ -462,91 +462,81 @@ function SoftwareShowcase({ onRequestService }) {
         </motion.div>
 
 
-        {/* ICA Social Director: pre-launch concept, not a functioning checkout or connected integration. */}
-        <div id="ica-social-director" className="scroll-mt-24 text-center max-w-4xl mx-auto mt-24 mb-14">
-          <p className="text-xs uppercase tracking-[0.3em] text-fuchsia-300 mb-4">Social Media Software • Coming Soon</p>
-          <h2 className="section-title mb-3">ICA Social Director</h2>
-          <p className="text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-cyan-300 mb-6">
-            Instagram • TikTok • Facebook Pages • ChatGPT
-          </p>
-          <p className="section-subtitle">
-            A social media command center built for small businesses. Prepare campaigns, organize your profiles,
-            preview each post, and schedule platform-supported content from one workspace.
-          </p>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-3xl border border-fuchsia-400/25 bg-gradient-to-br from-[#0b0921] via-[#101d39] to-[#0e2b3e] p-8 md:p-12 shadow-2xl shadow-fuchsia-950/25"
-        >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(217,70,239,0.18),transparent_38%),radial-gradient(circle_at_90%_85%,rgba(34,211,238,0.13),transparent_40%)]" />
-          <div className="relative z-10 grid gap-9 lg:grid-cols-[1.03fr_.97fr] lg:items-center">
-            <div>
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-[1.4rem] border border-fuchsia-300/40 bg-gradient-to-br from-fuchsia-500/30 to-cyan-400/20 text-4xl shadow-xl shadow-fuchsia-950/20" aria-hidden="true">◎</div>
-              <div className="mb-5 inline-flex rounded-full border border-fuchsia-300/30 bg-fuchsia-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-fuchsia-100">In Development • Early Access Interest</div>
-              <h3 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">One command center. Every social campaign.</h3>
-              <p className="mb-5 text-lg font-semibold text-cyan-200">Discover → Create → Review → Schedule</p>
-              <p className="max-w-xl text-base leading-relaxed text-slate-300 md:text-lg">
-                A guided, story-inspired experience meets the practical tools social media managers use.
-                Start with a friendly walkthrough; jump to the full dashboard whenever you're ready.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {['5 Instagram profiles', '1 TikTok account', '1 Facebook Page', 'Web + iPhone / iPad', 'ChatGPT companion'].map((item) => (
-                  <span key={item} className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-2 text-xs font-medium text-slate-200">{item}</span>
-                ))}
-              </div>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <div className="rounded-xl border border-cyan-300/25 bg-cyan-400/[0.06] px-5 py-4">
-                  <span className="block text-xs uppercase tracking-[0.16em] text-cyan-200">Proposed Business Plan</span>
-                  <strong className="mt-1 block text-3xl text-white">$10<span className="text-base font-normal text-slate-300"> / month</span></strong>
-                  <span className="mt-1 block text-xs text-slate-400">7 social destinations • Not yet for sale</span>
+        {/* ICA Social Director: pre-launch product showcase; not live checkout or publishing. */}
+        <section id="ica-social-director" aria-labelledby="social-director-title" className="mt-24 scroll-mt-24">
+          <div className="mx-auto mb-10 max-w-4xl text-center">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-fuchsia-200">Conversational AI • Creative Marketing • In development</p>
+            <h2 id="social-director-title" className="section-title mb-3">ICA Social Director</h2>
+            <p className="section-subtitle">Your own AI-powered advertising studio, built around a conversation.</p>
+          </div>
+          <div className="relative overflow-hidden rounded-3xl border border-fuchsia-300/30 bg-gradient-to-br from-[#0b0921] via-[#101d39] to-[#0e2b3e] p-5 shadow-2xl sm:p-8 md:p-12">
+            <div className="relative grid min-w-0 items-start gap-8 lg:grid-cols-[1.05fr_.95fr]">
+              <div className="min-w-0">
+                <div aria-hidden="true" className="mb-5 grid h-20 w-20 place-items-center rounded-3xl border border-white/25 bg-white/10 text-2xl font-black text-white">SD</div>
+                <p className="mb-4 text-sm font-semibold text-cyan-200">Talk. Create. Preview. Approve.</p>
+                <h3 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">Tell your AI what to promote. Stay in control of what goes live.</h3>
+                <p className="text-base leading-relaxed text-slate-200 md:text-lg">Designed for businesses, creators and marketing teams. Give Social Director an instruction, provide your product photos or videos, and review the campaign before approving it. A mobile-first standalone app and website are planned alongside an optional ChatGPT plugin. No ChatGPT subscription will be required to use the standalone service.</p>
+                <div className="mt-6 flex flex-wrap gap-2" aria-label="Planned publishing platforms">
+                  {['Instagram','Facebook','Threads','TikTok','YouTube','LinkedIn'].map(platform => <span key={platform} className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-sm text-white">{platform}</span>)}
                 </div>
-                <button type="button" onClick={() => onRequestService('ICA Social Director Early Access')}
-                  className="inline-flex items-center justify-center rounded-xl bg-fuchsia-500 px-6 py-4 font-bold text-white shadow-xl shadow-fuchsia-950/30 transition hover:bg-fuchsia-400">
-                  Ask About Early Access
-                </button>
+                <div className="mt-7 rounded-2xl border border-white/15 bg-black/25 p-4">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-200">Development preview</p>
+                  <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
+                    <li>• Mobile campaign composer and photo/video preview</li>
+                    <li>• Proceed, Revise and Start Over approval controls</li>
+                    <li>• Passwordless account and test subscription groundwork</li>
+                    <li>• Budget-gated AI caption and short-video storyboard code</li>
+                  </ul>
+                </div>
+                <button type="button" onClick={() => onRequestService('ICA Social Director Early Access')} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-white px-5 py-4 font-bold text-slate-950 transition hover:bg-cyan-100 sm:w-auto">Ask About Early Access</button>
               </div>
-              <p className="mt-5 max-w-xl text-xs leading-relaxed text-slate-400">
-                In development. Account connections, automatic posting, mobile apps, and subscriptions will launch only after testing and platform approval.
-              </p>
+              <figure className="mx-auto w-full min-w-0 max-w-md rounded-[2rem] border border-white/25 bg-[#080c16] p-4 shadow-2xl sm:p-6">
+                <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-xs font-semibold text-slate-300"><span>Social Director AI</span><span className="text-cyan-200">Illustrative interface</span></figcaption>
+                <div className="space-y-4 text-sm leading-relaxed">
+                  <p className="rounded-2xl rounded-tl-sm bg-white/10 p-4 text-slate-100">What would you like to promote today?</p>
+                  <p className="ml-6 rounded-2xl rounded-tr-sm border border-cyan-200/30 bg-cyan-500/10 p-4 text-cyan-50">Showcase my new clothing collection in a five-second video for Instagram and TikTok.</p>
+                  <p className="rounded-2xl rounded-tl-sm bg-white/10 p-4 text-slate-100">Let's review the concept before anything goes live.</p>
+                  <div className="rounded-2xl border border-white/15 bg-[#141a2a] p-4">
+                    <div className="mb-3 flex aspect-video items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-slate-700 to-slate-950">
+                      <div className="text-center"><span aria-hidden="true" className="mx-auto mb-2 grid h-12 w-12 place-items-center rounded-full border border-white/50 text-xl">▶</span><span className="text-xs text-slate-200">5-second storyboard concept</span></div>
+                    </div>
+                    <p className="font-bold text-white">Your campaign preview</p><p className="mt-1 text-xs text-slate-300">Instagram • TikTok · Not published</p>
+                    <div className="mt-4 rounded-xl bg-white p-3 text-center font-bold text-slate-950">Proceed</div>
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs"><span className="rounded-lg border border-white/20 p-3 text-center">Revise</span><span className="rounded-lg border border-white/20 p-3 text-center">Start over</span></div>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-slate-400">Concept illustration, not an interactive publishing demo or generated video.</p>
+              </figure>
             </div>
-            <div className="overflow-hidden rounded-[1.6rem] border border-white/15 bg-[#071322]/90 p-5 shadow-2xl shadow-black/35" aria-label="Concept preview of the ICA Social Director guided workflow">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-sm font-bold tracking-wide text-slate-100">ICA Social Director</span>
-                <span className="rounded-full border border-fuchsia-300/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-fuchsia-200">Concept Preview</span>
-              </div>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">Your Connected Destinations</p>
-              <div className="mt-3 grid grid-cols-3 gap-3">
+            <div className="mt-10 border-t border-white/15 pt-8">
+              <h3 className="mb-2 text-2xl font-bold text-white">Your AI creative department</h3>
+              <p className="mb-5 text-sm leading-relaxed text-slate-300">Planned premium capabilities, subject to integration, testing and provider approval.</p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  ['05', 'Instagram'], ['01', 'TikTok'], ['01', 'Facebook Page'],
-                ].map(([count, label]) => (
-                  <div key={label} className="rounded-xl border border-white/10 bg-gradient-to-br from-fuchsia-600/15 to-cyan-500/10 p-3 text-center">
-                    <strong className="block text-2xl text-white">{count}</strong>
-                    <span className="mt-1 block text-[10px] text-slate-300">{label}</span>
-                  </div>
-                ))}
+                  ['AI Modeling Studio','Turn approved product imagery into virtual fashion concepts and outfit showcases.'],
+                  ['Commercial Director','Plan short commercials, product reveals, motion, overlays and voiceovers.'],
+                  ['Virtual Spokesperson','Develop consistent fictional or authorized brand presenters.'],
+                  ['Website-to-Campaign','Prepare campaigns from verified product information and approved assets.'],
+                  ['Auto Pilot and Seasonal Campaigns','Schedule approved campaigns in the cloud, even when the app is closed.'],
+                  ['Analytics and Agency Workspaces','Optimize campaigns using authorized performance data and manage separate client brands.'],
+                ].map(([title,desc]) => <article key={title} className="rounded-xl border border-white/10 bg-black/25 p-4"><h4 className="mb-2 font-bold text-white">{title}</h4><p className="text-sm leading-relaxed text-slate-300">{desc}</p></article>)}
               </div>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">Your First Campaign Mission</p>
-              <div className="mt-3 space-y-2">
+            </div>
+            <div className="mt-10 border-t border-white/15 pt-8">
+              <h3 className="mb-2 text-2xl font-bold">Planned subscription lineup</h3>
+              <p className="mb-5 text-sm text-slate-300">Not available for purchase yet. Premium prices and AI media allowances are provisional.</p>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {[
-                  ['01', 'Choose your destination', 'Select'], ['02', 'Tell your brand story', 'Create'],
-                  ['03', 'Review the preview', 'Approve'], ['04', 'Schedule your post', 'Queue'],
-                ].map(([step, label, status]) => (
-                  <div key={step} className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                    <span className="text-xs font-black text-fuchsia-300">{step}</span>
-                    <span className="flex-1 text-xs font-medium text-slate-200">{label}</span>
-                    <span className="text-[10px] text-slate-400">{status}</span>
-                  </div>
-                ))}
+                  ['Basic','$10','One standard post per day per platform, AI campaign assistance and approval workflow.'],
+                  ['Pro','$20','Unlimited standard posting subject to platform limits and fair use; planned video tools.'],
+                  ['Masterclass','$49.99','Proposed premium AI creative studio with fashion, image-to-video and commercial generation.'],
+                  ['Agency','$99.99','Proposed multi-client marketing workspace, creative tools and analytics.'],
+                ].map(([title,price,desc]) => <article key={title} className="rounded-2xl border border-white/15 bg-white/[0.04] p-5"><h4 className="font-semibold text-cyan-100">{title}</h4><p className="my-3 text-3xl font-bold text-white">{price}<span className="text-sm font-normal text-slate-300"> / month</span></p><p className="text-sm leading-relaxed text-slate-200">{desc}</p></article>)}
               </div>
-              <p className="mt-5 text-xs italic text-slate-400">Story-style guidance for beginners. Standard dashboard for experienced users.</p>
+              <p className="mt-5 text-xs leading-relaxed text-slate-300">Live account connections, automatic posting, AI-generated media, production billing, native downloads and full ChatGPT integration require further development and validation. Paid AI media generation is not unlimited.</p>
             </div>
           </div>
-        </motion.div>
-
+        </section>
 
         <div id="urban-director" className="scroll-mt-24 text-center max-w-4xl mx-auto mt-24 mb-14">
           <p className="text-xs uppercase tracking-[0.3em] text-amber-300 mb-4">Live Production + AI Media SaaS</p>
