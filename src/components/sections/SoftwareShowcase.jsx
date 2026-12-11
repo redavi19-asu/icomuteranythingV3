@@ -486,7 +486,7 @@ function SoftwareShowcase({ onRequestService }) {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(255,49,68,0.16),transparent_38%),radial-gradient(circle_at_90%_85%,rgba(34,211,238,0.13),transparent_40%)]" />
           <div className="relative z-10 grid gap-9 lg:grid-cols-[1.03fr_.97fr] lg:items-center">
             <div>
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-[1.4rem] border border-red-300/40 bg-gradient-to-br from-red-500/30 to-cyan-400/20 text-4xl shadow-xl shadow-red-950/20" aria-hidden="true">◎</div>
+              <img src="/images/social-director/brand-mark.svg" alt="Social Director logo" width="80" height="80" className="mb-6 h-20 w-20 rounded-[1.4rem] shadow-xl" />
               <div className="mb-5 inline-flex rounded-full border border-red-300/30 bg-red-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-red-100">In Development • Early Access Interest</div>
               <h3 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">One command center. Every social campaign.</h3>
               <p className="mb-5 text-lg font-semibold text-cyan-200">Discover → Create → Review → Schedule</p>
