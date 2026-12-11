@@ -6,6 +6,7 @@ import WhatWeDo from './components/sections/WhatWeDo'
 import HowItWorks from './components/sections/HowItWorks'
 import WhyChooseUs from './components/sections/WhyChooseUs'
 import SoftwareShowcase from './components/sections/SoftwareShowcase'
+import FeaturedProducts from './components/sections/FeaturedProducts'
 import ICAProjects from './components/sections/ICAProjects'
 import MeetTheLeadTech from './components/sections/MeetTheLeadTech'
 import WhoItFor from './components/sections/WhoItFor'
@@ -74,6 +75,7 @@ function App() {
       <div className={`relative z-10 ${introVisible ? 'invisible pointer-events-none' : 'visible'}`}>
         <Navigation activeSection={activeSection} onRequestService={() => openRequestService()} />
         <motion.div style={{ opacity: heroOpacity }}><Hero /></motion.div>
+        <FeaturedProducts />
         <WhatWeDo onRequestService={() => openRequestService()} />
         <HowItWorks onRequestService={() => openRequestService()} />
         <WhyChooseUs />
