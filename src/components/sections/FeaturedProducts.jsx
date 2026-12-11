@@ -27,7 +27,7 @@ export default function FeaturedProducts() {
           <motion.article initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} className="overflow-hidden rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-black via-[#0b1113] to-[#071b1d] shadow-xl">
             <div className="h-1.5 bg-[#f23b4b]" aria-hidden="true" />
             <div className="p-7 md:p-9">
-              <img src="/images/social-director/brand-mark.svg" alt="Social Director logo" width="72" height="72" className="mb-5 h-[72px] w-[72px] rounded-2xl shadow-xl" />
+              <img src="/images/social-director/app-icon.png" alt="Social Director logo" width="72" height="72" className="mb-5 h-[72px] w-[72px] rounded-2xl shadow-xl" />
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-cyan-200">In development · Coming soon</p>
               <h3 className="mb-3 text-3xl font-bold text-white">ICA Social Director</h3>
               <p className="mb-6 leading-relaxed text-gray-200">Plan campaigns, create content, and organize your brand’s social presence in one workspace.</p>
