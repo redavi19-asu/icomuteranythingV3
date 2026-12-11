@@ -463,10 +463,10 @@ function SoftwareShowcase({ onRequestService }) {
         </motion.div>
 
 
-        {/* ICA Social Director: pre-launch concept, not a functioning checkout or connected integration. */}
+        {/* AI Social Director: pre-launch concept, not a functioning checkout or connected integration. */}
         <div id="ica-social-director" className="scroll-mt-24 text-center max-w-4xl mx-auto mt-24 mb-14">
           <p className="text-xs uppercase tracking-[0.3em] text-red-300 mb-4">Social Media Software • Coming Soon</p>
-          <h2 className="section-title mb-3">ICA Social Director</h2>
+          <h2 className="section-title mb-3">AI Social Director</h2>
           <p className="text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-cyan-300 mb-6">
             Instagram • TikTok • Facebook Pages • ChatGPT
           </p>
@@ -486,7 +486,7 @@ function SoftwareShowcase({ onRequestService }) {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(255,49,68,0.16),transparent_38%),radial-gradient(circle_at_90%_85%,rgba(34,211,238,0.13),transparent_40%)]" />
           <div className="relative z-10 grid gap-9 lg:grid-cols-[1.03fr_.97fr] lg:items-center">
             <div>
-              <img src="/images/social-director/app-icon.png" alt="Social Director logo" width="80" height="80" className="mb-6 h-20 w-20 rounded-[1.4rem] shadow-xl" />
+              <img src="/images/social-director/app-icon.png" alt="AI Social Director logo" width="80" height="80" className="mb-6 h-20 w-20 rounded-[1.4rem] shadow-xl" />
               <div className="mb-5 inline-flex rounded-full border border-red-300/30 bg-red-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-red-100">In Development • Early Access Interest</div>
               <h3 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">One command center. Every social campaign.</h3>
               <p className="mb-5 text-lg font-semibold text-cyan-200">Discover → Create → Review → Schedule</p>
@@ -505,8 +505,8 @@ function SoftwareShowcase({ onRequestService }) {
                   <strong className="mt-1 block text-3xl text-white">$10<span className="text-base font-normal text-slate-300"> / month</span></strong>
                   <span className="mt-1 block text-xs text-slate-400">7 social destinations • Not yet for sale</span>
                 </div>
-                <a href="/social-director/" className="inline-flex items-center justify-center rounded-xl border border-cyan-300/60 bg-cyan-300 px-6 py-4 font-bold text-black transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Explore Social Director →</a>
-                <button type="button" onClick={() => onRequestService('ICA Social Director Early Access')}
+                <a href="/social-director/" className="inline-flex items-center justify-center rounded-xl border border-cyan-300/60 bg-cyan-300 px-6 py-4 font-bold text-black transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Explore AI Social Director →</a>
+                <button type="button" onClick={() => onRequestService('AI Social Director Early Access')}
                   className="inline-flex items-center justify-center rounded-xl bg-red-700 px-6 py-4 font-bold text-white shadow-xl shadow-red-950/30 transition hover:bg-red-600">
                   Ask About Early Access
                 </button>
@@ -515,9 +515,9 @@ function SoftwareShowcase({ onRequestService }) {
                 In development. Account connections, automatic posting, mobile apps, and subscriptions will launch only after testing and platform approval.
               </p>
             </div>
-            <div className="overflow-hidden rounded-[1.6rem] border border-white/15 bg-black/90 p-5 shadow-2xl shadow-black/35" aria-label="Concept preview of the ICA Social Director guided workflow">
+            <div className="overflow-hidden rounded-[1.6rem] border border-white/15 bg-black/90 p-5 shadow-2xl shadow-black/35" aria-label="Concept preview of the AI Social Director guided workflow">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-sm font-bold tracking-wide text-slate-100">ICA Social Director</span>
+                <span className="text-sm font-bold tracking-wide text-slate-100">AI Social Director</span>
                 <span className="rounded-full border border-red-300/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-red-200">Concept Preview</span>
               </div>
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">Your Connected Destinations</p>
