@@ -501,9 +501,9 @@ function SoftwareShowcase({ onRequestService }) {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <div className="rounded-xl border border-cyan-300/25 bg-cyan-400/[0.06] px-5 py-4">
-                  <span className="block text-xs uppercase tracking-[0.16em] text-cyan-200">Proposed Business Plan</span>
-                  <strong className="mt-1 block text-3xl text-white">$10<span className="text-base font-normal text-slate-300"> / month</span></strong>
-                  <span className="mt-1 block text-xs text-slate-400">7 social destinations • Not yet for sale</span>
+                  <span className="block text-xs uppercase tracking-[0.16em] text-cyan-200">Planned pricing</span>
+                  <strong className="mt-1 block text-lg text-white">Basic $15/month · Pro $30/month</strong>
+                  <span className="mt-1 block text-xs text-slate-300">Subscriptions coming soon</span>
                 </div>
                 <a href="/social-director/" className="inline-flex items-center justify-center rounded-xl border border-cyan-300/60 bg-cyan-300 px-6 py-4 font-bold text-black transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Explore AI Social Director →</a>
                 <button type="button" onClick={() => onRequestService('AI Social Director Early Access')}

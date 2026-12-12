@@ -31,6 +31,7 @@ export default function FeaturedProducts() {
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-cyan-200">In development · Coming soon</p>
               <h3 className="mb-3 text-3xl font-bold text-white">AI Social Director</h3>
               <p className="mb-6 leading-relaxed text-gray-200">Plan campaigns, create content, and organize your brand’s social presence in one workspace.</p>
+              <p className="mb-4 text-sm font-semibold text-cyan-200">Planned pricing · Basic $15/month · Pro $30/month</p>
               <a href="/social-director/" className="inline-flex rounded-xl bg-cyan-300 px-5 py-3 font-bold text-black hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Explore AI Social Director →</a>
             </div>
           </motion.article>
