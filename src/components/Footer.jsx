@@ -42,6 +42,7 @@ function Footer() {
       title: 'Company',
       links: [
         { label: 'About Us', action: handleAboutUs },
+        { label: 'Jobs & Opportunities', action: () => document.getElementById('opportunities')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Contact', action: handleContact }
       ]
     },

@@ -8,6 +8,7 @@ import WhyChooseUs from './components/sections/WhyChooseUs'
 import SoftwareShowcase from './components/sections/SoftwareShowcase'
 import FeaturedProducts from './components/sections/FeaturedProducts'
 import ICAProjects from './components/sections/ICAProjects'
+import Opportunities from './components/sections/Opportunities'
 import MeetTheLeadTech from './components/sections/MeetTheLeadTech'
 import WhoItFor from './components/sections/WhoItFor'
 import FinalCTA from './components/sections/FinalCTA'
@@ -42,7 +43,7 @@ function App() {
     const timer = window.setTimeout(() => setIntroVisible(false), loaderDuration)
 
     const handleScroll = () => {
-      const sections = ['hero', 'what-we-do', 'how-it-works', 'why-choose-us', 'software', 'software-pricing', 'ica-projects', 'meet-the-lead-tech', 'who-it-for', 'final-cta']
+      const sections = ['hero', 'opportunities', 'what-we-do', 'how-it-works', 'why-choose-us', 'software', 'software-pricing', 'ica-projects', 'meet-the-lead-tech', 'who-it-for', 'final-cta']
       for (let section of sections) {
         const element = document.getElementById(section)
         if (element) {
@@ -76,6 +77,7 @@ function App() {
         <Navigation activeSection={activeSection} onRequestService={() => openRequestService()} />
         <motion.div style={{ opacity: heroOpacity }}><Hero /></motion.div>
         <FeaturedProducts />
+        <Opportunities />
         <WhatWeDo onRequestService={() => openRequestService()} />
         <HowItWorks onRequestService={() => openRequestService()} />
         <WhyChooseUs />
