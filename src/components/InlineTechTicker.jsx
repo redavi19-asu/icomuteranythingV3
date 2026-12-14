@@ -215,60 +215,60 @@ const techLinks = {
   Git: "https://git-scm.com/",
 };
 
-function MicrosoftIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
-      <rect x="1" y="1" width="10" height="10" fill="#F25022" />
-      <rect x="13" y="1" width="10" height="10" fill="#7FBA00" />
-      <rect x="1" y="13" width="10" height="10" fill="#00A4EF" />
-      <rect x="13" y="13" width="10" height="10" fill="#FFB900" />
-    </svg>
-  );
-}
+// Full-color technology artwork from the Devicon project (MIT icon library).
+// Individual marks remain subject to the respective owners' brand guidelines.
+const originalIcons = {
+  Google: 'google/google-original.svg',
+  Linux: 'linux/linux-original.svg',
+  Windows: 'windows11/windows11-original.svg',
+  Docker: 'docker/docker-original.svg',
+  Git: 'git/git-original.svg',
+  GitLab: 'gitlab/gitlab-original.svg',
+  JavaScript: 'javascript/javascript-original.svg',
+  Python: 'python/python-original.svg',
+  Java: 'java/java-original.svg',
+  PHP: 'php/php-original.svg',
+  React: 'react/react-original.svg',
+  Angular: 'angularjs/angularjs-original.svg',
+  'Vue.js': 'vuejs/vuejs-original.svg',
+  'Node.js': 'nodejs/nodejs-original.svg',
+  Go: 'go/go-original.svg',
+  Kubernetes: 'kubernetes/kubernetes-original.svg',
+  Jenkins: 'jenkins/jenkins-original.svg',
+  MongoDB: 'mongodb/mongodb-original.svg',
+  Figma: 'figma/figma-original.svg',
+  Postman: 'postman/postman-original.svg',
+  Trello: 'trello/trello-original.svg',
+  Chrome: 'chrome/chrome-original.svg',
+  Firefox: 'firefox/firefox-original.svg',
+  Android: 'android/android-original.svg',
+  Heroku: 'heroku/heroku-original.svg',
+  DigitalOcean: 'digitalocean/digitalocean-original.svg',
+  RaspberryPi: 'raspberrypi/raspberrypi-original.svg',
+  'Raspberry Pi': 'raspberrypi/raspberrypi-original.svg',
+  WordPress: 'wordpress/wordpress-original.svg',
+  Slack: 'slack/slack-original.svg',
+  Bitbucket: 'bitbucket/bitbucket-original.svg',
+  Drupal: 'drupal/drupal-original.svg',
+  Salesforce: 'salesforce/salesforce-original.svg',
+  Vercel: 'vercel/vercel-original.svg',
+  Netlify: 'netlify/netlify-original.svg',
+  AWS: 'amazonwebservices/amazonwebservices-original-wordmark.svg',
+};
 
-function LinuxIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
-      <circle cx="12" cy="7.5" r="4.2" fill="#111" />
-      <ellipse cx="12" cy="8.3" rx="2.6" ry="2.2" fill="#fff" />
-      <circle cx="11" cy="7.8" r="0.45" fill="#111" />
-      <circle cx="13" cy="7.8" r="0.45" fill="#111" />
-      <polygon points="12,8.9 10.9,10 13.1,10" fill="#FCC624" />
-      <ellipse cx="12" cy="14.2" rx="6" ry="7.2" fill="#111" />
-      <ellipse cx="12" cy="15.3" rx="4.2" ry="5.2" fill="#fff" />
-      <ellipse cx="9.2" cy="20.1" rx="2.1" ry="1.1" fill="#FCC624" />
-      <ellipse cx="14.8" cy="20.1" rx="2.1" ry="1.1" fill="#FCC624" />
-    </svg>
-  );
-}
+const iconBase = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/';
+const cloudflareBadge = 'https://workers.cloudflare.com/built-with-cloudflare.svg';
 
-function BadgeIcon({ bg, children, stroke }) {
-  return (
-    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
-      <rect width="24" height="24" rx="5" fill={bg} />
-      {stroke ? <ellipse cx="12" cy="12" rx="6.6" ry="4" fill="none" stroke="#fff" strokeWidth="2.1" /> : children}
-    </svg>
-  );
-}
-
-function SpecialIcon({ type }) {
-  if (type === "microsoft" || type === "windows") return <MicrosoftIcon />;
-  if (type === "linux") return <LinuxIcon />;
-  if (type === "ibm") return <BadgeIcon bg="#0B1B4D"><g fill="#3A8DFF">{[6,8.4,10.8,13.2,15.6,18].map((y) => <rect key={y} x="5" y={y} width="14" height="1.2" />)}</g></BadgeIcon>;
-  if (type === "intel") return <BadgeIcon bg="#0071C5"><><rect x="11" y="6" width="2" height="8" rx="1" fill="#fff"/><circle cx="12" cy="5" r="1" fill="#fff"/><rect x="7" y="15" width="10" height="2.4" rx="1.2" fill="#fff"/></></BadgeIcon>;
-  if (type === "amd") return <BadgeIcon bg="#30B767"><path fill="#fff" d="M6.4 17l3-8h1.6l3 8h-1.8l-.6-1.6H8.8L8.2 17H6.4Zm3-3h2.4l-1.2-3.4L9.4 14Z"/></BadgeIcon>;
-  if (type === "oracle") return <BadgeIcon bg="#F80000" stroke />;
-  if (type === "dell") return <BadgeIcon bg="#007DB8"><><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" strokeWidth="1.6"/><text x="12" y="14.5" textAnchor="middle" fontSize="5.6" fontWeight="700" fill="#fff">DELL</text></></BadgeIcon>;
-  if (type === "hp") return <BadgeIcon bg="#0096D6"><text x="12" y="15" textAnchor="middle" fontSize="8" fontWeight="700" fill="#fff">hp</text></BadgeIcon>;
-  if (type === "zoom") return <BadgeIcon bg="#2D8CFF"><><rect x="5" y="7.2" width="9.2" height="9.6" rx="2" fill="#fff"/><path fill="#fff" d="M14.8 9.2L19 11.6v2.8l-4.2 2.4v-7.6z"/></></BadgeIcon>;
-  if (type === "kubernetes") return <BadgeIcon bg="#326CE5"><><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" strokeWidth="1.6"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></></BadgeIcon>;
-  return null;
-}
-
-function renderIcon(item) {
-  if (item.special) return <SpecialIcon type={item.special} />;
+function BrandIcon({ item }) {
+  const [failed, setFailed] = useState(false);
+  const path = originalIcons[item.label];
+  if (path && !failed) {
+    return <img src={iconBase + path} alt="" width="44" height="44" loading="lazy" decoding="async" draggable="false" onError={() => setFailed(true)} style={{ width: 44, height: 44, objectFit: 'contain' }} />;
+  }
+  // Never substitute a generic cloud, shield, or fabricated mark for a brand.
+  if (!item.icon?.includes('fa-brands')) return null;
   const colorKey = Object.keys(brandColors).find((key) => item.icon?.includes(key));
-  return <i className={item.icon} style={{ color: colorKey ? brandColors[colorKey] : "#8bd5ff" }} aria-hidden="true" />;
+  return <i className={item.icon} style={{ color: colorKey ? brandColors[colorKey] : '#f1f5f9' }} aria-hidden="true" />;
 }
 
 export default function InlineTechTicker({ height = 96, speed = 72 }) {
@@ -284,7 +284,7 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
   const resumeTimerRef = useRef(null);
 
   const items = useMemo(() => [
-    { label: "Microsoft", special: "microsoft" },
+    { label: "Microsoft", icon: "fa-brands fa-microsoft" },
     { label: "Google", icon: "fa-brands fa-google" },
     { label: "Amazon", icon: "fa-brands fa-amazon" },
     { label: "Meta", icon: "fa-brands fa-meta" },
@@ -297,8 +297,8 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
     { label: "Uber", icon: "fa-brands fa-uber" },
     { label: "TikTok", icon: "fa-brands fa-tiktok" },
     { label: "Apple", icon: "fa-brands fa-apple" },
-    { label: "Linux", special: "linux" },
-    { label: "Windows", special: "windows" },
+    { label: "Linux", icon: "fa-brands fa-linux" },
+    { label: "Windows", icon: "fa-brands fa-windows" },
     { label: "IBM", special: "ibm" },
     { label: "Intel", special: "intel" },
     { label: "AMD", special: "amd" },
@@ -318,12 +318,12 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
     { label: "Snapchat", icon: "fa-brands fa-snapchat" },
     { label: "Shopify", icon: "fa-brands fa-shopify" },
     { label: "GitLab", icon: "fa-brands fa-gitlab" },
-    { label: "DigitalOcean", icon: "fa-solid fa-cloud" },
+    { label: "DigitalOcean", icon: "fa-brands fa-digital-ocean" },
     { label: "Heroku", icon: "fa-solid fa-cloud" },
     { label: "Vercel", icon: "fa-solid fa-v" },
     { label: "Netlify", icon: "fa-solid fa-water" },
     { label: "Linode", icon: "fa-solid fa-server" },
-    { label: "Cloudflare", icon: "fa-solid fa-cloud" },
+    { label: "Cloudflare", badge: true },
     { label: "Proton", icon: "fa-solid fa-shield" },
     { label: "Fastly", icon: "fa-solid fa-bolt" },
     { label: "HashiCorp", icon: "fa-solid fa-hashtag" },
@@ -549,8 +549,14 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
             draggable="false"
             onClick={handleLinkClick}
           >
-            <span style={s.icon}>{renderIcon(item)}</span>
-            <span style={s.txt}>{item.label}</span>
+            {item.badge ? (
+              <img src={cloudflareBadge} alt="Built with Cloudflare" style={{ display: 'block', width: 180, height: 'auto', maxHeight: 54, objectFit: 'contain' }} draggable="false" />
+            ) : (
+              <>
+                {(originalIcons[item.label] || item.icon?.includes('fa-brands')) && <span style={s.icon}><BrandIcon item={item} /></span>}
+                <span style={s.txt}>{item.label}</span>
+              </>
+            )}
           </a>
         ))}
       </div>
