@@ -256,19 +256,139 @@ const originalIcons = {
   AWS: 'amazonwebservices/amazonwebservices-original-wordmark.svg',
 };
 
+const localBrandArtwork = {
+  "Microsoft": "/ticker-brands/microsoft.svg",
+  "Google": "/ticker-brands/google.svg",
+  "Amazon": "/ticker-brands/amazon.svg",
+  "Meta": "/ticker-brands/meta.svg",
+  "X": "/ticker-brands/x.svg",
+  "GitHub": "/ticker-brands/github.svg",
+  "Docker": "/ticker-brands/docker.svg",
+  "Spotify": "/ticker-brands/spotify.svg",
+  "YouTube": "/ticker-brands/youtube.svg",
+  "Instagram": "/ticker-brands/instagram.svg",
+  "Uber": "/ticker-brands/uber.svg",
+  "TikTok": "/ticker-brands/tiktok.svg",
+  "Apple": "/ticker-brands/apple.svg",
+  "Linux": "/ticker-brands/linux.svg",
+  "Windows": "/ticker-brands/windows.svg",
+  "IBM": "/ticker-brands/ibm.svg",
+  "Intel": "/ticker-brands/intel.svg",
+  "AMD": "/ticker-brands/amd.svg",
+  "Oracle": "/ticker-brands/oracle.svg",
+  "Cisco": "/ticker-brands/cisco.svg",
+  "Dell": "/ticker-brands/dell.svg",
+  "HP": "/ticker-brands/hp.svg",
+  "Salesforce": "/ticker-brands/salesforce.svg",
+  "Zoom": "/ticker-brands/zoom.svg",
+  "Slack": "/ticker-brands/slack.svg",
+  "Stripe": "/ticker-brands/stripe.svg",
+  "PayPal": "/ticker-brands/paypal.svg",
+  "eBay": "/ticker-brands/ebay.svg",
+  "Reddit": "/ticker-brands/reddit.svg",
+  "Pinterest": "/ticker-brands/pinterest.svg",
+  "LinkedIn": "/ticker-brands/linkedin.svg",
+  "Snapchat": "/ticker-brands/snapchat.svg",
+  "Shopify": "/ticker-brands/shopify.svg",
+  "GitLab": "/ticker-brands/gitlab.svg",
+  "DigitalOcean": "/ticker-brands/digitalocean.svg",
+  "Heroku": "/ticker-brands/heroku.svg",
+  "Vercel": "/ticker-brands/vercel.svg",
+  "Netlify": "/ticker-brands/netlify.svg",
+  "Linode": "/ticker-brands/linode.svg",
+  "Proton": "/ticker-brands/proton.svg",
+  "Fastly": "/ticker-brands/fastly.svg",
+  "HashiCorp": "/ticker-brands/hashicorp.svg",
+  "MongoDB": "/ticker-brands/mongodb.svg",
+  "Elastic": "/ticker-brands/elastic.svg",
+  "Postman": "/ticker-brands/postman.svg",
+  "Figma": "/ticker-brands/figma.svg",
+  "Notion": "/ticker-brands/notion.svg",
+  "Trello": "/ticker-brands/trello.svg",
+  "Zapier": "/ticker-brands/zapier.svg",
+  "IFTTT": "/ticker-brands/ifttt.svg",
+  "Bitbucket": "/ticker-brands/bitbucket.svg",
+  "Sentry": "/ticker-brands/sentry.svg",
+  "Segment": "/ticker-brands/segment.svg",
+  "Auth0": "/ticker-brands/auth0.svg",
+  "Plausible": "/ticker-brands/plausible.svg",
+  "Render": "/ticker-brands/render.svg",
+  "Railway": "/ticker-brands/railway.svg",
+  "Fly.io": "/ticker-brands/flyio.svg",
+  "Discord": "/ticker-brands/discord.svg",
+  "Dribbble": "/ticker-brands/dribbble.svg",
+  "Stack Overflow": "/ticker-brands/stackoverflow.svg",
+  "Android": "/ticker-brands/android.svg",
+  "Firefox": "/ticker-brands/firefox.svg",
+  "Chrome": "/ticker-brands/chrome.svg",
+  "Edge": "/ticker-brands/edge.svg",
+  "Vimeo": "/ticker-brands/vimeo.svg",
+  "Dropbox": "/ticker-brands/dropbox.svg",
+  "Skype": "/ticker-brands/skype.svg",
+  "AWS": "/ticker-brands/aws.svg",
+  "Raspberry Pi": "/ticker-brands/raspberrypi.svg",
+  "Ethereum": "/ticker-brands/ethereum.svg",
+  "Bitcoin": "/ticker-brands/bitcoin.svg",
+  "Telegram": "/ticker-brands/telegram.svg",
+  "WeChat": "/ticker-brands/wechat.svg",
+  "WhatsApp": "/ticker-brands/whatsapp.svg",
+  "Yahoo": "/ticker-brands/yahoo.svg",
+  "Tumblr": "/ticker-brands/tumblr.svg",
+  "Medium": "/ticker-brands/medium.svg",
+  "Quora": "/ticker-brands/quora.svg",
+  "WordPress": "/ticker-brands/wordpress.svg",
+  "Joomla": "/ticker-brands/joomla.svg",
+  "Drupal": "/ticker-brands/drupal.svg",
+  "Magento": "/ticker-brands/magento.svg",
+  "PrestaShop": "/ticker-brands/prestashop.svg",
+  "Waze": "/ticker-brands/waze.svg",
+  "Signal": "/ticker-brands/signal.svg",
+  "Viber": "/ticker-brands/viber.svg",
+  "Twitch": "/ticker-brands/twitch.svg",
+  "Steam": "/ticker-brands/steam.svg",
+  "SoundCloud": "/ticker-brands/soundcloud.svg",
+  "Mastodon": "/ticker-brands/mastodon.svg",
+  "Apple Pay": "/ticker-brands/applepay.svg",
+  "Google Pay": "/ticker-brands/googlepay.svg",
+  "Venmo": "/ticker-brands/venmo.svg",
+  "Creative Commons": "/ticker-brands/creativecommons.svg",
+  "OSI": "/ticker-brands/osi.svg",
+  "freeCodeCamp": "/ticker-brands/freecodecamp.svg",
+  "HackerRank": "/ticker-brands/hackerrank.svg",
+  "CodePen": "/ticker-brands/codepen.svg",
+  "JavaScript": "/ticker-brands/javascript.svg",
+  "Python": "/ticker-brands/python.svg",
+  "Java": "/ticker-brands/java.svg",
+  "PHP": "/ticker-brands/php.svg",
+  "Rust": "/ticker-brands/rust.svg",
+  "Go": "/ticker-brands/go.svg",
+  "React": "/ticker-brands/react.svg",
+  "Angular": "/ticker-brands/angular.svg",
+  "Vue.js": "/ticker-brands/vuejs.svg",
+  "Node.js": "/ticker-brands/nodejs.svg",
+  "Kubernetes": "/ticker-brands/kubernetes.svg",
+  "Jenkins": "/ticker-brands/jenkins.svg",
+  "Git": "/ticker-brands/git.svg"
+};
+
 const iconBase = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/';
 const cloudflareBadge = 'https://workers.cloudflare.com/built-with-cloudflare.svg';
 
 function BrandIcon({ item }) {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState(0);
   const path = originalIcons[item.label];
-  if (path && !failed) {
-    return <img src={iconBase + path} alt="" width="44" height="44" loading="lazy" decoding="async" draggable="false" onError={() => setFailed(true)} style={{ width: 44, height: 44, objectFit: 'contain' }} />;
+  const local = localBrandArtwork[item.label];
+  const sources = [...(path ? [iconBase + path] : []), ...(local ? [local] : [])];
+  const src = sources[stage];
+  if (src) {
+    return <img src={src} alt="" width="44" height="44" decoding="async" draggable="false" onError={() => setStage(n => n + 1)} style={{ width: 44, height: 44, objectFit: 'contain' }} />;
   }
-  // Never substitute a generic cloud, shield, or fabricated mark for a brand.
-  if (!item.icon?.includes('fa-brands')) return null;
-  const colorKey = Object.keys(brandColors).find((key) => item.icon?.includes(key));
-  return <i className={item.icon} style={{ color: colorKey ? brandColors[colorKey] : '#f1f5f9' }} aria-hidden="true" />;
+  if (item.icon?.includes('fa-brands')) {
+    const colorKey = Object.keys(brandColors).find((key) => item.icon?.includes(key));
+    return <i className={item.icon} style={{ color: colorKey ? brandColors[colorKey] : '#f1f5f9' }} aria-hidden="true" />;
+  }
+  // Clearly a text monogram, not a fabricated corporate logo.
+  return <span aria-hidden="true" style={{ fontSize: 21, fontWeight: 800, color: '#e2e8f0', border: '1px solid #64748b', borderRadius: 8, padding: '5px 9px' }}>{item.label.slice(0, 1)}</span>;
 }
 
 export default function InlineTechTicker({ height = 96, speed = 72 }) {
@@ -553,7 +673,7 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
               <img src={cloudflareBadge} alt="Built with Cloudflare" style={{ display: 'block', width: 180, height: 'auto', maxHeight: 54, objectFit: 'contain' }} draggable="false" />
             ) : (
               <>
-                {(originalIcons[item.label] || item.icon?.includes('fa-brands')) && <span style={s.icon}><BrandIcon item={item} /></span>}
+                <span style={s.icon}><BrandIcon item={item} /></span>
                 <span style={s.txt}>{item.label}</span>
               </>
             )}
