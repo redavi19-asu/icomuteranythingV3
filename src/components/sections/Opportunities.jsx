@@ -64,7 +64,7 @@ export default function Opportunities() {
               <p className="mt-3 max-w-2xl leading-7 text-slate-300">A curated marketplace for distinctive physical goods, independent brands and entrepreneurs. Future participants may showcase approved products and grow through their own storefronts.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={sellerInterest} className={'rounded-xl bg-slate-100 px-5 py-3 font-bold text-slate-950 transition hover:bg-violet-100 ' + focus}>Express Seller Interest →</a>
-                <a href="https://preview.privatecirculationgroup.com/" target="_blank" rel="noopener noreferrer" className={'rounded-xl border border-violet-200/30 px-5 py-3 font-bold text-violet-100 hover:bg-white/5 ' + focus}>Explore PCG Preview ↗</a>
+                <a href="https://privatecirculationgroup.com/" target="_blank" rel="noopener noreferrer" className={'rounded-xl border border-violet-200/30 px-5 py-3 font-bold text-violet-100 hover:bg-white/5 ' + focus}>Explore PCG ↗</a>
               </div>
               <p className="mt-3 text-xs text-slate-400">Marketplace participation is subject to future launch and approval.</p>
             </div>
