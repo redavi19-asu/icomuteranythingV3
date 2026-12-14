@@ -40,7 +40,7 @@ function WhoItFor() {
       icon: '🏠',
       color: 'from-amber-500/20 to-orange-500/20',
       borderColor: 'border-amber-500/30',
-      examples: ['Laptop repair', 'Virus removal', 'Speed-up service', 'Data recovery']
+      examples: ['Laptop repair', 'Virus removal', 'Speed-up service', 'Backup and file restoration']
     },
     {
       title: 'Small Businesses',

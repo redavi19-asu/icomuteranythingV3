@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const SERVICES = ['Custom Software Development','Website / SaaS Development','Live Production + Redundant Connectivity','IT Support','Networking & Server Setup','Cybersecurity & Backup','Hardware Installation & Upgrades','Managed IT Services','Other Technology Request']
+const SERVICES = ['Custom Software Development','Web & SaaS Development','Live Production + Redundant Connectivity','IT Support','Networking & Server Setup','Cybersecurity Consulting','Backup & File Restoration','Hardware Installation & Upgrades','Managed IT Services','Computer Repair','AI Integration & AI-Assisted Solutions','Website Maintenance & Management','Event Tech Deployment','Other Technology Request']
 const SOFTWARE_OPTIONS = ['Replace a subscription app','Rebuild only the features I use','Customer-facing app','Internal dashboard','Mobile app','Desktop app','Automation / AI','Accounts & login','Payments','API integration']
 const PRODUCTION_OPTIONS = ['Multi-camera production','Live switching','Graphics / lower thirds','Recording & replay','Venue internet','Starlink backup','Cellular backup','Peplink / failover']
 const IT_OPTIONS = ['Diagnostics / repair','Wi-Fi / networking','Server / cloud','Security review','Backup / recovery','Hardware setup','Ongoing support','On-site service']
@@ -31,12 +31,12 @@ function RequestServiceOverlay({ isOpen, initialService = '', onClose }) {
   }, [isOpen, initialService])
 
   const optionSet = useMemo(() => {
-    if (formData.serviceNeeded.includes('Software') || formData.serviceNeeded.includes('Website')) return SOFTWARE_OPTIONS
+    if (formData.serviceNeeded.includes('Software') || formData.serviceNeeded.includes('Website') || formData.serviceNeeded.includes('Web & SaaS')) return SOFTWARE_OPTIONS
     if (formData.serviceNeeded.includes('Production')) return PRODUCTION_OPTIONS
     return IT_OPTIONS
   }, [formData.serviceNeeded])
 
-  const isSoftwareRequest = formData.serviceNeeded.includes('Software') || formData.serviceNeeded.includes('Website')
+  const isSoftwareRequest = formData.serviceNeeded.includes('Software') || formData.serviceNeeded.includes('Website') || formData.serviceNeeded.includes('Web & SaaS')
 
   const setField = (name, value) => setFormData((current) => ({ ...current, [name]: value }))
   const toggleOption = (option) => setFormData((current) => ({ ...current, projectOptions: current.projectOptions.includes(option) ? current.projectOptions.filter((item) => item !== option) : [...current.projectOptions, option] }))

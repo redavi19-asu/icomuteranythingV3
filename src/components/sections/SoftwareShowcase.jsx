@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 const DISPATCH_URL = 'https://redavi19-asu.github.io/icomputer-dispatch-platform/'
@@ -43,6 +43,44 @@ function UrbanDirectorShot({ file, title, alt }) {
         </a>
       )}
     </figure>
+  )
+}
+
+function CarrierCityPreview() {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    const node = ref.current
+    if (!node || !('IntersectionObserver' in window)) { setNear(true); return }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); observer.disconnect() }
+    }, { rootMargin: '1600px 0px', threshold: 0 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div className="min-w-0">
+      <div ref={ref} className="overflow-hidden rounded-[2rem] border border-white/30 bg-white/10 p-3 shadow-2xl backdrop-blur-sm">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.6rem] bg-[#061a33]">
+          {!loaded && <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#061a33] to-[#124b79] p-5 text-center text-white" role="status">
+            <img src={URBAN_CARRIER_ICON_URL} alt="" width="56" height="56" className="h-14 w-14 rounded-xl bg-white object-contain p-1" />
+            <span className="font-bold">Urban Carrier OS</span>
+            <span className="text-sm text-blue-100">Live 3D city preview loading…</span>
+          </div>}
+          {near && <iframe src={DISPATCH_URL + 'visual/city'} title="Live 3D Urban Carrier city" className={'absolute inset-0 block h-full w-full border-0 transition-opacity motion-reduce:transition-none ' + (loaded ? 'opacity-100' : 'opacity-0')} loading="eager" scrolling="no" onLoad={() => setLoaded(true)} />}
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {[['Dispatch', 'Live jobs + assignments'], ['Driver', 'Routes + field updates']].map(([title, label]) => (
+          <div key={title} className="rounded-xl border border-white/25 bg-[#061a33]/82 px-3 py-3 backdrop-blur">
+            <strong className="block text-xs text-orange-200">{title}</strong>
+            <span className="mt-1 block text-[10px] text-white/65">{label}</span>
+          </div>
+        ))}
+      </div>
+      <a href={DISPATCH_URL + 'visual/city'} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-white underline underline-offset-4">Open live 3D preview ↗</a>
+    </div>
   )
 }
 
@@ -104,9 +142,9 @@ function SoftwareShowcase({ onRequestService }) {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.55 }}
           className="relative overflow-hidden rounded-3xl border border-orange-300/35 bg-gradient-to-br from-[#061a33] via-[#0a4a91] to-[#0f87d9] p-8 md:p-12 shadow-2xl shadow-blue-950/35"
         >
@@ -124,30 +162,6 @@ function SoftwareShowcase({ onRequestService }) {
                 Urban Carrier OS acts as the cloud-connected middle layer between your company, your drivers or field team,
                 and your customers — receiving jobs, assigning work, managing field progress, and keeping the customer informed in one connected system.
               </p>
-
-              <div className="mt-8 lg:hidden">
-                <div className="overflow-hidden rounded-[2rem] border border-white/30 bg-white/10 p-3 shadow-2xl backdrop-blur-sm">
-                <iframe
-                  src={`${DISPATCH_URL}visual/city`}
-                  title="Live 3D Urban Carrier city"
-                  className="block aspect-[16/10] w-full rounded-[1.6rem] border-0 bg-[#061a33]"
-                  loading="lazy"
-                  scrolling="no"
-                  aria-label="Live 3D Urban Carrier city with couriers and delivery vehicles"
-                />
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {[
-                    ['Dispatch', 'Live jobs + assignments'],
-                    ['Driver', 'Routes + field updates'],
-                  ].map(([title, label]) => (
-                    <div key={title} className="rounded-xl border border-white/25 bg-[#061a33]/82 px-3 py-3 backdrop-blur">
-                      <strong className="block text-xs text-orange-200">{title}</strong>
-                      <span className="mt-1 block text-[10px] text-white/65">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {['Business Workspace', 'Booking', 'Dispatch', 'Driver App', 'Customer Updates', 'Billing', 'Cloud Backend'].map((item) => (
@@ -177,29 +191,7 @@ function SoftwareShowcase({ onRequestService }) {
               </div>
             </div>
 
-            <div className="hidden lg:block">
-              <div className="overflow-hidden rounded-[2rem] border border-white/30 bg-white/10 p-3 shadow-2xl backdrop-blur-sm">
-              <iframe
-                src={`${DISPATCH_URL}visual/city`}
-                title="Live 3D Urban Carrier city"
-                className="block aspect-[16/10] w-full rounded-[1.6rem] border-0 bg-[#061a33]"
-                loading="lazy"
-                scrolling="no"
-                aria-label="Live 3D Urban Carrier city with couriers and delivery vehicles"
-              />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {[
-                  ['Dispatch', 'Live jobs + assignments'],
-                  ['Driver', 'Routes + field updates'],
-                ].map(([title, label]) => (
-                  <div key={title} className="rounded-xl border border-white/25 bg-[#061a33]/82 px-3 py-3 backdrop-blur">
-                    <strong className="block text-xs text-orange-200">{title}</strong>
-                    <span className="mt-1 block text-[10px] text-white/65">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <CarrierCityPreview />
           </div>
         </motion.div>
 

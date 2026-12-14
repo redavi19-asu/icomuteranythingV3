@@ -217,7 +217,7 @@ const techLinks = {
 
 function MicrosoftIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
       <rect x="1" y="1" width="10" height="10" fill="#F25022" />
       <rect x="13" y="1" width="10" height="10" fill="#7FBA00" />
       <rect x="1" y="13" width="10" height="10" fill="#00A4EF" />
@@ -228,7 +228,7 @@ function MicrosoftIcon() {
 
 function LinuxIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
       <circle cx="12" cy="7.5" r="4.2" fill="#111" />
       <ellipse cx="12" cy="8.3" rx="2.6" ry="2.2" fill="#fff" />
       <circle cx="11" cy="7.8" r="0.45" fill="#111" />
@@ -244,7 +244,7 @@ function LinuxIcon() {
 
 function BadgeIcon({ bg, children, stroke }) {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true">
       <rect width="24" height="24" rx="5" fill={bg} />
       {stroke ? <ellipse cx="12" cy="12" rx="6.6" ry="4" fill="none" stroke="#fff" strokeWidth="2.1" /> : children}
     </svg>
@@ -444,7 +444,7 @@ export default function InlineTechTicker({ height = 96, speed = 72 }) {
       const deltaSeconds = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (wrap && loopWidth && !pausedRef.current && !pointerDownRef.current) {
+      if (wrap && loopWidth && !pausedRef.current && !pointerDownRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const pixelsPerSecond = loopWidth / Math.max(speed, 1);
         setWrappedScroll(wrap.scrollLeft + pixelsPerSecond * deltaSeconds);
       }
@@ -578,7 +578,7 @@ const s = {
   track: {
     display: "flex",
     alignItems: "center",
-    gap: 34,
+    gap: 42,
     padding: "10px 16px",
     width: "max-content",
     willChange: "transform",
@@ -586,7 +586,7 @@ const s = {
   item: {
     display: "inline-flex",
     alignItems: "center",
-    gap: 9,
+    gap: 13,
     padding: "0",
     background: "transparent",
     border: 0,
@@ -600,17 +600,17 @@ const s = {
     WebkitUserDrag: "none",
   },
   icon: {
-    width: 30,
-    minWidth: 30,
-    height: 30,
+    width: 48,
+    minWidth: 48,
+    height: 48,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    fontSize: 24,
+    fontSize: 40,
     lineHeight: 1,
   },
   txt: {
-    fontSize: "clamp(1rem, 1.5vw, 1.18rem)",
+    fontSize: "clamp(1.35rem, 2.5vw, 1.85rem)",
     fontWeight: 700,
     color: "rgba(255,255,255,0.94)",
     letterSpacing: "0.01em",

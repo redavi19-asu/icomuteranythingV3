@@ -110,7 +110,7 @@ function Hero() {
 
         <motion.div variants={itemVariants} className="flex flex-col md:flex-row gap-12 justify-center text-gray-400 text-sm">
           <div className="flex items-center gap-2"><span className="text-blue-400 font-bold">→</span>Fast & Reliable Service</div>
-          <div className="flex items-center gap-2"><span className="text-blue-400 font-bold">→</span>Expert Technicians</div>
+          <div className="flex items-center gap-2"><span className="text-blue-400 font-bold">→</span>Direct Technical Support</div>
           <div className="flex items-center gap-2"><span className="text-blue-400 font-bold">→</span>Competitive Pricing</div>
         </motion.div>
       </motion.div>

@@ -78,7 +78,7 @@ function App() {
         <motion.div style={{ opacity: heroOpacity }}><Hero /></motion.div>
         <FeaturedProducts />
         <Opportunities />
-        <WhatWeDo onRequestService={() => openRequestService()} />
+        <WhatWeDo onRequestService={openRequestService} />
         <HowItWorks onRequestService={() => openRequestService()} />
         <WhyChooseUs />
         <SoftwareShowcase onRequestService={openRequestService} />

@@ -37,7 +37,7 @@ function WhyChooseUs() {
   const features = [
     {
       title: 'Mobile-Friendly Service',
-      description: 'I can come to you with the tools needed for hands-on support. Same-day service is available in many cases.',
+      description: 'I can come to you with the tools needed for hands-on support. Same-day service may be available depending on scheduling.',
       icon: '🚚',
       benefits: ['On-site service', 'Quick turnaround', 'Your convenience']
     },
@@ -124,7 +124,7 @@ function WhyChooseUs() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-20 p-6 rounded-2xl border border-blue-500/20 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 backdrop-blur-sm overflow-hidden"
         >
-          <InlineTechTicker height={120} speed={95} />
+          <InlineTechTicker height={120} speed={125} />
         </motion.div>
       </div>
     </section>

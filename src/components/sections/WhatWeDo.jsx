@@ -28,11 +28,11 @@ function WhatWeDo({ onRequestService }) {
   const coreServices = [
     {
       title: 'Computer Repair', category: 'Core Service',
-      description: 'Fast diagnostics and repair for hardware failures, crashes, and virus removal.',
+      description: 'Diagnostics, computer troubleshooting, hardware replacement, and malware removal.',
       icon: '🛠️', color: 'from-orange-500/20 to-orange-600/20', borderColor: 'border-orange-500/30',
-      overview: 'I diagnose and fix computer problems quickly. Whether it\'s a crashing system, malware infection, or hardware failure, I work to get your computer back online fast.',
-      includes: ['Complete system diagnostics','Hardware repair and replacement','Virus and malware removal','Operating system reinstallation','Performance optimization','Data recovery from damaged drives'],
-      useCases: ['Your computer won\'t start or keeps crashing','You suspect your system has a virus or malware','You\'re getting error messages or blue screens','Fans are loud or performance is slow','You need urgent data recovery from a dead drive']
+      overview: 'I troubleshoot computer problems, assess hardware and software faults, and recommend practical repairs based on the condition of the device.',
+      includes: ['Complete system diagnostics','Hardware repair and replacement','Virus and malware removal','Operating system reinstallation','Performance optimization','Basic file restoration when safe and feasible'],
+      useCases: ['Your computer won\'t start or keeps crashing','You suspect your system has a virus or malware','You\'re getting error messages or blue screens','Fans are loud or performance is slow','You need help restoring files from an accessible backup']
     },
     {
       title: 'Web & SaaS Development', category: 'Core Service',
@@ -63,8 +63,8 @@ function WhatWeDo({ onRequestService }) {
       description: 'Comprehensive technical support for networks, servers, devices, and day-to-day operations.',
       icon: '🔧', color: 'from-blue-500/20 to-cyan-600/20', borderColor: 'border-blue-500/30',
       overview: 'I provide direct IT support for troubleshooting, setup, maintenance, and technical problems that need somebody to actually work through them with you.',
-      includes: ['Remote and onsite technical support','Network troubleshooting','Printer and device setup','Software installation and updates','Email and account configuration','Emergency technical assistance'],
-      useCases: ['An employee can\'t access a network resource','A device isn\'t working properly','You need help setting up new software','You have an IT emergency that needs immediate attention','You want technical support without hiring full-time staff']
+      includes: ['Remote and onsite technical support','Network troubleshooting','Printer and device setup','Software installation and updates','Email and account configuration','Time-sensitive troubleshooting, subject to availability'],
+      useCases: ['An employee can\'t access a network resource','A device isn\'t working properly','You need help setting up new software','You need time-sensitive IT troubleshooting','You want technical support without hiring full-time staff']
     },
   ]
 
@@ -78,12 +78,12 @@ function WhatWeDo({ onRequestService }) {
       useCases: ['You want to review your current security setup','You\'ve experienced a security concern','You\'re handling sensitive customer data','You need to protect business systems and information','You want practical security improvements without enterprise complexity']
     },
     {
-      title: 'Data Backup & Recovery', category: 'Advanced Service',
-      description: 'Backup planning, automated protection, and recovery help when important data is at risk.',
+      title: 'Backup & File Restoration', category: 'Advanced Service',
+      description: 'Backup configuration, automated protection, and file restoration from available backups.',
       icon: '💾', color: 'from-cyan-500/20 to-cyan-600/20', borderColor: 'border-cyan-500/30',
-      overview: 'I can set up dependable backup systems and help recover data when hardware failure, accidental deletion, or other problems put your files at risk.',
-      includes: ['Automated backup systems','Cloud backup solutions','Local and offsite backup options','Emergency data recovery','Ransomware recovery planning','Backup monitoring and verification'],
-      useCases: ['A hard drive crashes and you need to recover files','You want protection against ransomware','You\'re concerned about losing critical business data','You need a better backup routine','You want automated backups that do not depend on memory']
+      overview: 'I can help configure local or cloud backups, verify that files can be restored, and assist with routine recovery from available backups. Physically damaged drives and specialist forensic recovery are outside this service; recovery is not guaranteed.',
+      includes: ['Automated backup systems','Cloud backup solutions','Local and offsite backup options','Routine file restoration from accessible backups','Ransomware recovery planning','Backup monitoring and verification'],
+      useCases: ['You need to restore files from a working backup','You want protection against ransomware','You\'re concerned about losing critical business data','You need a better backup routine','You want automated backups that do not depend on memory']
     },
     {
       title: 'Hardware Installation & Upgrades', category: 'Advanced Service',
@@ -131,8 +131,9 @@ function WhatWeDo({ onRequestService }) {
   const cardVariants = { hidden: { opacity: 1, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }
 
   const handleRequestService = () => {
+    const title = selectedService?.title
     setSelectedService(null)
-    onRequestService()
+    onRequestService(title || '')
   }
 
   return (
@@ -148,7 +149,7 @@ function WhatWeDo({ onRequestService }) {
           >
             <h2 className="section-title mb-6">What I Do</h2>
             <p className="section-subtitle">
-              I build, repair, automate, configure, and support technology for businesses and individuals — from a single computer problem to a full software or infrastructure project.
+              I build cloud software, websites, business automations, AI integrations and IT infrastructure, and provide practical technical support for individuals and businesses.
             </p>
           </motion.div>
 
