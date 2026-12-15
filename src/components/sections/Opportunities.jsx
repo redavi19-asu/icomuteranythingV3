@@ -18,9 +18,9 @@ export default function Opportunities() {
         <div className="mb-9 border-l-4 border-orange-400 pl-5 md:pl-7">
           <p className="mb-3 text-xs font-bold uppercase tracking-[.24em] text-orange-300">ICA / Jobs &amp; Opportunities</p>
           <h2 id="opportunities-title" className="max-w-4xl text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
-            We don't just build technology.<br className="hidden md:block" /> We create <span className="text-orange-300">opportunities.</span>
+            I don't just build technology.<br className="hidden md:block" /> I create <span className="text-orange-300">opportunities.</span>
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg">We're building independent brands, businesses and new ways for people to earn. Explore our first ambassador program and future marketplace opportunities.</p>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg">I'm building independent brands, businesses and new ways for people to earn. Explore my first ambassador program and future marketplace opportunities.</p>
         </div>
 
         <article className="relative overflow-hidden rounded-3xl border border-lime-300/35 bg-gradient-to-br from-[#101b0b] via-[#08130e] to-[#090e16] shadow-2xl shadow-black/40">
