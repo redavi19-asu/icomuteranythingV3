@@ -7,6 +7,7 @@ import {readPersonalMoneyClip,savePersonalMoneyClip,clearPersonalMoneyClip,prepa
 import './PaperExitNotice.css';
 import PaperScannerLane from './PaperScannerLane.jsx';
 import PaperTradeTicket from './PaperTradeTicket.jsx';
+import SetupLab from './SetupLab.jsx';
 import './PaperStopSettings.css';
 const API=import.meta.env.VITE_ICA_MASTER_API_URL||'https://ica-master-platform.ryanedavis.workers.dev';
 const money=n=>Number.isFinite(n)?(n<0?'-$':'$')+Math.abs(n).toFixed(2):'—';
@@ -523,6 +524,7 @@ export default function PaperSession({connected,initialTab=null,onSnapshot}){
     snapshot={s} now={now} busy={busy} serverStale={stale}
     onSave={config=>act('scanner_engine',config)}/>)}
   </div></div>
+  <SetupLab snapshot={s} now={now} connected={connected} stale={stale} marketOpen={marketWindow} onReview={id=>{openWindow('opportunities',id);setTicketAlertId(id)}}/>
   <section className="itt-scanner-settings itt-stop-settings" aria-label="Paper option spread control">
    <h4>OPTION SPREAD CONTROL · NEW PAPER ENTRIES</h4>
    <label htmlFor="itt-option-spread-cents">Maximum option bid/ask spread (actual cents per share)</label>

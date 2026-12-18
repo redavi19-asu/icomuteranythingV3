@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {assessMarketRegime,classifyCandle} from './market-regime.js';
+const start=Date.parse('2026-12-18T14:30:00Z'),now=start+100*60000;
+const bars=mode=>Array.from({length:100},(_,i)=>{const base=mode==='up'?100+i*.2:mode==='down'?130-i*.2:100+(i%2)*.2;return{time:start+i*60000,open:base,close:base+.02,high:base+.1,low:base-.1}});
+test('three timeframes agree on directional fixture',()=>{assert.equal(assessMarketRegime(bars('up'),{now}).direction,'UP');assert.equal(assessMarketRegime(bars('down'),{now}).direction,'DOWN')});
+test('oscillation and overlapping ranges classify as chop',()=>assert.equal(assessMarketRegime(bars('chop'),{now}).state,'CHOP'));
+test('stale, missing, early session, or outside session stays out or waits',()=>{assert.equal(assessMarketRegime(bars('up'),{now:now+300000}).state,'NO_DATA');assert.equal(assessMarketRegime([], {now}).state,'NO_DATA');assert.equal(assessMarketRegime(bars('up'),{now:start+20*60000}).state,'WAIT');assert.equal(assessMarketRegime(bars('up'),{now:start-60000}).state,'NO_DATA')});
+test('unclosed bars do not alter result and missing intervals block timeframe',()=>{const a=bars('up');a.push({time:now,open:999,close:1,high:999,low:1});assert.equal(assessMarketRegime(a,{now}).direction,'UP');const incomplete=bars('up').filter((_,i)=>i!==98);assert.notEqual(assessMarketRegime(incomplete,{now}).state,'DIRECTIONAL')});
+test('candle range labels have no directional entry implication',()=>{const a={time:start,open:100,close:100,high:102,low:98};const b={...a,time:start+60000,high:103,low:97};assert.equal(classifyCandle(a,b),'OUTSIDE');assert.equal(classifyCandle(b,{...a,time:start+120000}),'INSIDE')});
