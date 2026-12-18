@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {request} from './SchwabConnection';
+import MarketCondition from './MarketCondition.jsx';
 import {schwabQuoteFreshness,selectSchwabDisplayQuote} from './schwab-quote-freshness';
 const stamp=v=>v?new Date(v).toLocaleTimeString('en-US',{timeZone:'America/New_York'}):'Unavailable';
 const money=v=>typeof v==='number'?'$'+v.toFixed(2):'—';
@@ -80,6 +81,7 @@ export function SchwabChart({symbol,enabled}){
  const [visibleBars,setVisibleBars]=useState(65),[offset,setOffset]=useState(0),[hover,setHover]=useState(null);
  const [dragStart,setDragStart]=useState(null);
  const {data,error,loading}=useMarket('history?symbol='+symbol+'&frequency='+frequency,enabled,30000);
+ const regimeHistory=useMarket('history?symbol='+symbol+'&frequency=1',enabled&&frequency!==1,30000);
  const quote=useMarket('quotes?symbols='+symbol,enabled,15000);
  const stream=useSchwabQuoteStream(symbol,enabled);
  const allCandles=(data?.candles||[]).filter(c=>Number.isFinite(c.open)&&Number.isFinite(c.close)&&Number.isFinite(c.low)&&Number.isFinite(c.high)&&Number.isFinite(new Date(c.time).getTime()));
@@ -115,6 +117,7 @@ export function SchwabChart({symbol,enabled}){
  <div className="itt-schwab-chart-content">
  <div className="itt-schwab-quote"><strong>{money(q?.last)} · Bid {money(q?.bid)} · Ask {money(q?.ask)}</strong><span>Quote {stamp(q?.quoteTime)} ET · {statusLabel} · {stream.status==='connected'&&stream.quote?.delayed===false?'VERIFIED STREAM QUOTE':stream.status==='connected'?'REST QUOTE · 15s refresh':stream.status==='unavailable'?'REST QUOTE · 15s refresh':stream.status==='reconnecting'?'REST QUOTE · 15s refresh':'15s quote refresh'}</span></div>
  
+ <MarketCondition bars={(frequency===1?data:regimeHistory.data)?.symbol===symbol?(frequency===1?data:regimeHistory.data)?.candles:[]} now={clockNow} enabled={enabled&&quoteStatus.code==='VERIFIED_FRESH'} error={frequency===1?error:regimeHistory.error}/>
  <div className="itt-schwab-toolbar"><div>{[1,5,15,30,60].map(f=><button type="button" key={f} className={frequency===f?'selected':''} aria-pressed={frequency===f} onClick={()=>{setFrequency(f);range(65)}}>{f}m</button>)}</div><div><button onClick={()=>zoom(-1)} title="Zoom in">＋ Zoom</button><button onClick={()=>zoom(1)} title="Zoom out">－ Zoom</button><button onClick={()=>{setOffset(0);setHover(null)}}>Latest ↦</button></div></div>
  {!enabled?<p>Connect Schwab under Connections & advanced settings to load candles.</p>:error||quote.error?<p role="alert">{error||quote.error}</p>:loading&&!allCandles.length?<p>Loading Schwab candles…</p>:candles.length?<div className="itt-schwab-canvas">
  <svg viewBox="0 0 800 310" role="img" aria-label={symbol+' interactive Schwab candle chart. Hover for values, drag to pan, use zoom buttons.'} className="itt-schwab-svg" onPointerMove={onMove} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);setDragStart({x:e.clientX,offset:clampedOffset})}} onPointerUp={e=>{setDragStart(null);e.currentTarget.releasePointerCapture(e.pointerId)}} onPointerCancel={()=>setDragStart(null)} onPointerLeave={()=>{if(!dragStart)setHover(null)}} onWheel={e=>{if(e.deltaY!==0){zoom(e.deltaY>0?1:-1)}}}>
